@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELVET VICE | Los Angeles' Premier Private Men's Club</title>
+    <meta name="description" content="Premium grooming, cigars, top-shelf liquor, and live music. A private membership club built exclusively for men. Now accepting founding members in Los Angeles.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --dark: #141414;
+            --darker: #1a1a1a;
+            --gold: #c9a84c;
+            --gold-light: #d4b96a;
+            --burgundy: #6b1d2a;
+            --cream: #f5f0e8;
+            --white: #ffffff;
+            --gray: #888888;
+            --gray-dark: #333333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--black);
+            color: var(--cream);
+            overflow-x: hidden;
+        }
+
+        /* NAV */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+        }
+
+        .nav-logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--gold);
+            text-decoration: none;
+            letter-spacing: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-cta {
+            background: var(--gold);
+            color: var(--black);
+            padding: 0.7rem 1.8rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold-light);
+            color: var(--black);
+        }
+
+        .mobile-menu {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .mobile-menu span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: var(--gold);
+            margin: 5px 0;
+            transition: all 0.3s;
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+            background: linear-gradient(180deg, rgba(10,10,10,0.3) 0%, rgba(10,10,10,0.8) 60%, var(--black) 100%),
+                        linear-gradient(135deg, var(--dark) 0%, var(--burgundy) 50%, var(--dark) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 30%, rgba(201, 168, 76, 0.08) 0%, transparent 70%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            line-height: 1;
+            letter-spacing: 8px;
+            color: var(--cream);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-tagline {
+            font-size: 1.3rem;
+            font-weight: 300;
+            color: var(--gray);
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background: var(--gold);
+            color: var(--black);
+            padding: 1rem 3rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 2px solid var(--gold);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            background: transparent;
+            color: var(--cream);
+            padding: 1rem 3rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 2px solid var(--gray-dark);
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gray);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-8px); }
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 8rem 4rem;
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-text {
+            font-size: 1.05rem;
+            font-weight: 300;
+            color: var(--gray);
+            line-height: 1.9;
+            max-width: 650px;
+        }
+
+        /* ABOUT */
+        .about {
+            background: var(--dark);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: linear-gradient(135deg, var(--burgundy), var(--darker));
+            border: 1px solid rgba(201, 168, 76, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            opacity: 0.4;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .stat {
+            border-left: 2px solid var(--gold);
+            padding-left: 1.5rem;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gray);
+            letter-spacing: 1px;
+            margin-top: 0.3rem;
+        }
+
+        /* EXPERIENCE */
+        .experience {
+            background: var(--black);
+        }
+
+        .experience-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 5rem;
+        }
+
+        .experience-header .section-text {
+            margin: 0 auto;
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .exp-card {
+            background: var(--darker);
+            border: 1px solid rgba(201, 168, 76, 0.1);
+            padding: 3rem 2.5rem;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exp-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transition: transform 0.4s;
+        }
+
+        .exp-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .exp-card:hover {
+            border-color: rgba(201, 168, 76, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .exp-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .exp-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .exp-card p {
+            font-size: 0.95rem;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* SERVICES */
+        .services {
+            background: var(--dark);
+        }
+
+        .services-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 5rem;
+        }
+
+        .services-header .section-text {
+            margin: 0 auto;
+        }
+
+        .services-list {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .service-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.8rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .service-name {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .service-detail {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 0.3rem;
+        }
+
+        .service-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--gold);
+            white-space: nowrap;
+        }
+
+        /* MEMBERSHIP */
+        .membership {
+            background: var(--black);
+        }
+
+        .membership-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 5rem;
+        }
+
+        .membership-header .section-text {
+            margin: 0 auto;
+        }
+
+        .tiers-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tier-card {
+            background: var(--darker);
+            border: 1px solid rgba(255,255,255,0.06);
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .tier-card.featured {
+            border-color: var(--gold);
+            transform: scale(1.05);
+        }
+
+        .tier-card.featured::after {
+            content: 'MOST POPULAR';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: var(--black);
+            font-size: 0.65rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 0.4rem 1rem;
+        }
+
+        .tier-name {
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+
+        .tier-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .tier-price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--gray);
+        }
+
+        .tier-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .tier-features li {
+            font-size: 0.9rem;
+            color: var(--gray);
+            padding: 0.6rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .tier-features li::before {
+            content: '+';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .tier-cta {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-decoration: none;
+            text-align: center;
+            border: 2px solid var(--gray-dark);
+            color: var(--cream);
+            background: transparent;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .tier-cta:hover,
+        .tier-card.featured .tier-cta {
+            border-color: var(--gold);
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .tier-card.featured .tier-cta:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        /* COMMUNITY */
+        .community {
+            background: var(--dark);
+        }
+
+        .community-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .community-image {
+            width: 100%;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(107,29,42,0.2));
+            border: 1px solid rgba(201, 168, 76, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 3rem;
+        }
+
+        .community-image .big-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--gold);
+        }
+
+        .community-image .big-label {
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gray);
+            text-align: center;
+        }
+
+        /* WAITLIST / CTA */
+        .waitlist {
+            background: linear-gradient(180deg, var(--black), var(--burgundy), var(--black));
+            text-align: center;
+            padding: 10rem 4rem;
+            position: relative;
+        }
+
+        .waitlist::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(201,168,76,0.06) 0%, transparent 70%);
+        }
+
+        .waitlist-content {
+            position: relative;
+            z-index: 1;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .waitlist h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1.5rem;
+        }
+
+        .waitlist p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 3rem;
+        }
+
+        .waitlist-form {
+            display: flex;
+            gap: 0;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .waitlist-form input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid var(--gray-dark);
+            color: var(--cream);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .waitlist-form input::placeholder {
+            color: var(--gray);
+        }
+
+        .waitlist-form input:focus {
+            border-color: var(--gold);
+        }
+
+        .waitlist-form button {
+            padding: 1rem 2rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: var(--gold);
+            color: var(--black);
+            border: 2px solid var(--gold);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .waitlist-form button:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        .waitlist-note {
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            padding: 4rem;
+            border-top: 1px solid rgba(201, 168, 76, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 900;
+            font-size: 1.3rem;
+            color: var(--gold);
+            letter-spacing: 4px;
+        }
+
+        .footer-tagline {
+            font-size: 0.85rem;
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.04);
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--gray);
+            letter-spacing: 1px;
+        }
+
+        /* MOBILE */
+        @media (max-width: 1024px) {
+            .tiers-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tier-card.featured {
+                transform: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            section {
+                padding: 5rem 2rem;
+            }
+
+            .about-grid,
+            .community-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .experience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tiers-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+
+            .hero-cta-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .waitlist-form {
+                flex-direction: column;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav id="navbar">
+        <a href="#" class="nav-logo">VELVET VICE</a>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#membership">Membership</a></li>
+            <li><a href="#community">Community</a></li>
+        </ul>
+        <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+        <button class="mobile-menu" onclick="document.querySelector('.nav-links').classList.toggle('show')">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-label">Los Angeles Private Members Club</p>
+            <h1>VELVET VICE</h1>
+            <p class="hero-tagline">Premium grooming. Cigars. Top-shelf liquor. Live music.<br>A private club built exclusively for men.</p>
+            <div class="hero-cta-group">
+                <a href="#waitlist" class="btn-primary">Become a Founding Member</a>
+                <a href="#experience" class="btn-secondary">Explore the Club</a>
+            </div>
+        </div>
+        <div class="hero-scroll">Scroll</div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="about-grid">
+            <div class="about-image">VV</div>
+            <div>
+                <p class="section-label">The Club</p>
+                <h2 class="section-title">Where men come to be taken care of.</h2>
+                <p class="section-text">
+                    Velvet Vice is a two-story private membership club in Los Angeles. Downstairs: a cigar lounge with top-shelf liquor, live music, and big screens. Upstairs: a private grooming floor where every service &mdash; haircuts, facials, manicures, pedicures, massages &mdash; is performed by skilled, beautiful female professionals.
+                </p>
+                <p class="section-text" style="margin-top: 1rem;">
+                    This is not a barbershop. This is not a spa. This is a space designed from the ground up for men who work hard and deserve a place to unwind.
+                </p>
+                <div class="about-stats">
+                    <div class="stat">
+                        <div class="stat-number">3,500</div>
+                        <div class="stat-label">Sq Ft of Luxury</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">2</div>
+                        <div class="stat-label">Stories</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">200</div>
+                        <div class="stat-label">Cigar Lockers</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Membership Tiers</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="experience" id="experience">
+        <div class="experience-header">
+            <p class="section-label">The Experience</p>
+            <h2 class="section-title">Six vices. One address.</h2>
+            <p class="section-text">Everything you need after a long day, all under one roof.</p>
+        </div>
+        <div class="experience-grid">
+            <div class="exp-card">
+                <div class="exp-icon">&#9986;</div>
+                <h3>Grooming</h3>
+                <p>Haircuts, lineups, straight razor shaves, facials, manicures, pedicures, and full-body massages. All performed by licensed female professionals in private, upstairs suites.</p>
+            </div>
+            <div class="exp-card">
+                <div class="exp-icon">&#127812;</div>
+                <h3>Cigars</h3>
+                <p>A walk-in humidor stocked with premium selections. 200 personal lockers for members. Smoke in the lounge surrounded by dark leather, warm wood, and good company.</p>
+            </div>
+            <div class="exp-card">
+                <div class="exp-icon">&#127867;</div>
+                <h3>Liquor</h3>
+                <p>Top-shelf spirits served through our private membership license. From rare whiskey to craft cocktails, your tier determines your shelf. Every pour is earned.</p>
+            </div>
+            <div class="exp-card">
+                <div class="exp-icon">&#127925;</div>
+                <h3>Live Music</h3>
+                <p>A dedicated stage for live performers, DJs, and listening parties. Weekly events curated for the culture. From jazz to hip-hop, the soundtrack matches the mood.</p>
+            </div>
+            <div class="exp-card">
+                <div class="exp-icon">&#127909;</div>
+                <h3>Screens & Sports</h3>
+                <p>Four 75-inch screens broadcasting every game that matters. Fight nights. Playoffs. The big moments are better with a cigar in hand and your barber on standby.</p>
+            </div>
+            <div class="exp-card">
+                <div class="exp-icon">&#127860;</div>
+                <h3>Food</h3>
+                <p>Curated dining options from our partnered kitchen next door. Order without leaving the lounge. From sliders to steaks, the menu is built for men who stay awhile.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+        <div class="services-header">
+            <p class="section-label">Services & Pricing</p>
+            <h2 class="section-title">The grooming floor.</h2>
+            <p class="section-text">Every service includes a complimentary drink from the bar. Members receive preferred pricing on all treatments.</p>
+        </div>
+        <div class="services-list">
+            <div class="service-item">
+                <div>
+                    <div class="service-name">Haircut + Hot Towel + Scalp Massage</div>
+                    <div class="service-detail">45 minutes &middot; Wash, cut, style with premium products</div>
+                </div>
+                <div class="service-price">$75</div>
+            </div>
+            <div class="service-item">
+                <div>
+                    <div class="service-name">Straight Razor Shave</div>
+                    <div class="service-detail">30 minutes &middot; Hot lather, straight edge, cold towel finish</div>
+                </div>
+                <div class="service-price">$50</div>
+            </div>
+            <div class="service-item">
+                <div>
+                    <div class="service-name">The Combo &mdash; Haircut + Shave</div>
+                    <div class="service-detail">75 minutes &middot; The full barbering experience</div>
+                </div>
+                <div class="service-price">$110</div>
+            </div>
+            <div class="service-item">
+                <div>
+                    <div class="service-name">Men's Facial</div>
+                    <div class="service-detail">45 minutes &middot; Deep cleanse, extraction, LED therapy, mask</div>
+                </div>
+                <div class="service-price">$125</div>
+            </div>
+            <div class="service-item">
+                <div>
+                    <div class="service-name">Men's Manicure</div>
+                    <div class="service-detail">30 minutes &middot; Clean, shaped, buffed</div>
+                </div>
+                <div class="service-price">$45</div>
+            </div>
+            <div class="service-item">
+                <div>
+                    <div class="service-name">Men's Pedicure</div>
+                    <div class="service-detail">45 minutes &middot; Soak, exfoliate, massage, detail work</div>
+                </div>
+                <div class="service-price">$65</div>
+            </div>
+            <div class="service-item">
+                <div>
+                    <div class="service-name">Full Body Massage</div>
+                    <div class="service-detail">60 minutes &middot; Deep tissue or Swedish, your call</div>
+                </div>
+                <div class="service-price">$150</div>
+            </div>
+            <div class="service-item">
+                <div>
+                    <div class="service-name">The Full Treatment</div>
+                    <div class="service-detail">3 hours &middot; Haircut + shave + facial + mani/pedi &mdash; the works</div>
+                </div>
+                <div class="service-price">$325</div>
+            </div>
+        </div>
+        <p style="text-align: center; color: var(--gray); font-size: 0.85rem; margin-top: 3rem;">Member pricing shown. Non-member pricing available with Day Pass.</p>
+    </section>
+
+    <!-- MEMBERSHIP -->
+    <section class="membership" id="membership">
+        <div class="membership-header">
+            <p class="section-label">Membership</p>
+            <h2 class="section-title">Choose your tier.</h2>
+            <p class="section-text">From the working man to the mogul. Every tier gets the full Velvet Vice experience &mdash; the difference is how deep you go.</p>
+        </div>
+        <div class="tiers-grid">
+            <!-- BRONZE -->
+            <div class="tier-card">
+                <div class="tier-name">Bronze</div>
+                <div class="tier-price">$150<span>/mo</span></div>
+                <ul class="tier-features">
+                    <li>Full lounge access</li>
+                    <li>1 haircut per month</li>
+                    <li>Well & call liquor</li>
+                    <li>Member pricing on all services</li>
+                    <li>2 guest passes per month</li>
+                </ul>
+                <a href="#waitlist" class="tier-cta">Apply Now</a>
+            </div>
+            <!-- SILVER -->
+            <div class="tier-card">
+                <div class="tier-name">Silver</div>
+                <div class="tier-price">$300<span>/mo</span></div>
+                <ul class="tier-features">
+                    <li>Everything in Bronze</li>
+                    <li>1 haircut + 1 grooming service</li>
+                    <li>Premium liquor shelf</li>
+                    <li>Shared cigar locker</li>
+                    <li>4 guest passes per month</li>
+                </ul>
+                <a href="#waitlist" class="tier-cta">Apply Now</a>
+            </div>
+            <!-- GOLD -->
+            <div class="tier-card featured">
+                <div class="tier-name">Gold</div>
+                <div class="tier-price">$500<span>/mo</span></div>
+                <ul class="tier-features">
+                    <li>Everything in Silver</li>
+                    <li>2 haircuts + 2 grooming services</li>
+                    <li>Top-shelf liquor access</li>
+                    <li>Personal cigar locker</li>
+                    <li>Priority booking + VIP events</li>
+                </ul>
+                <a href="#waitlist" class="tier-cta">Apply Now</a>
+            </div>
+            <!-- BLACK -->
+            <div class="tier-card">
+                <div class="tier-name">Black</div>
+                <div class="tier-price">$1,000<span>/mo</span></div>
+                <ul class="tier-features">
+                    <li>Everything in Gold</li>
+                    <li>Unlimited haircuts + 4 services</li>
+                    <li>Ultra-premium & rare spirits</li>
+                    <li>Premium cigar locker</li>
+                    <li>Unlimited guest passes</li>
+                </ul>
+                <a href="#waitlist" class="tier-cta">Apply Now</a>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 4rem;">
+            <p style="color: var(--gray); font-size: 0.95rem;">Not ready for membership? <strong style="color: var(--cream);">Day passes start at $50.</strong></p>
+        </div>
+    </section>
+
+    <!-- COMMUNITY -->
+    <section class="community" id="community">
+        <div class="community-grid">
+            <div>
+                <p class="section-label">Velvet Vice Cares</p>
+                <h2 class="section-title">Giving back to the community.</h2>
+                <p class="section-text">
+                    Every month, our team hits the streets of Skid Row to provide free haircuts, beard trims, and grooming kits to people experiencing homelessness. We believe that a fresh cut can restore dignity, boost confidence, and open doors to employment.
+                </p>
+                <p class="section-text" style="margin-top: 1.5rem;">
+                    Through our nonprofit arm, <strong style="color: var(--cream);">Velvet Vice Cares</strong>, we partner with organizations like the Midnight Mission and Union Rescue Mission to bring professional grooming services directly to those who need it most.
+                </p>
+                <p class="section-text" style="margin-top: 1.5rem;">
+                    When you become a member, you're not just investing in yourself &mdash; you're investing in your community. A portion of every membership goes directly to our outreach fund.
+                </p>
+            </div>
+            <div class="community-image">
+                <div class="big-number">600+</div>
+                <div class="big-label">Free haircuts per year<br>on Skid Row</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WAITLIST -->
+    <section class="waitlist" id="waitlist">
+        <div class="waitlist-content">
+            <p class="section-label">Now Accepting Applications</p>
+            <h2>Join the founding 100.</h2>
+            <p>The first 100 members receive Founding Member status &mdash; locked-in pricing for life, exclusive events, and your name on the wall. Applications are open.</p>
+            <form class="waitlist-form" onsubmit="handleSubmit(event)">
+                <input type="email" placeholder="Enter your email" required>
+                <button type="submit">Apply</button>
+            </form>
+            <p class="waitlist-note">We'll reach out within 48 hours. No spam. Just vice.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <div class="footer-logo">VELVET VICE</div>
+                <p class="footer-tagline">Los Angeles' Premier Private Men's Club</p>
+            </div>
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#experience">Experience</a>
+                <a href="#services">Services</a>
+                <a href="#membership">Membership</a>
+                <a href="#community">Community</a>
+                <a href="#waitlist">Join</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Velvet Vice. All rights reserved. A private membership club. Los Angeles, California.
+        </div>
+    </footer>
+
+    <script>
+        // Nav scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            nav.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Form handler
+        function handleSubmit(e) {
+            e.preventDefault();
+            const input = e.target.querySelector('input');
+            const email = input.value;
+            input.value = '';
+            const btn = e.target.querySelector('button');
+            btn.textContent = 'APPLIED';
+            btn.style.background = 'transparent';
+            btn.style.color = '#c9a84c';
+            setTimeout(() => {
+                btn.textContent = 'APPLY';
+                btn.style.background = '';
+                btn.style.color = '';
+            }, 3000);
+        }
+
+        // Smooth reveal on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.exp-card, .tier-card, .service-item, .stat').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+
+</body>
+</html>
